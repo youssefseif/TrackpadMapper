@@ -1,0 +1,27 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build (release)
+        run: swift build -c release
+      - name: Build app bundle
+        run: |
+          set -e
+          swift build -c release
+          rm -rf TrackpadMapper.app
+          mkdir -p TrackpadMapper.app/Contents/MacOS TrackpadMapper.app/Contents/Resources
+          cp .build/release/TrackpadMapper TrackpadMapper.app/Contents/MacOS/TrackpadMapper
+          cp Packaging/Info.plist TrackpadMapper.app/Contents/Info.plist
+          cp Packaging/AppIcon.icns TrackpadMapper.app/Contents/Resources/AppIcon.icns
+          codesign --force --deep --sign - --identifier com.trackpadmapper.app -r '=designated => identifier "com.trackpadmapper.app"' TrackpadMapper.app
+          codesign --verify --strict TrackpadMapper.app
+          echo "Build and signature OK"

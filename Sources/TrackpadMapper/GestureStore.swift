@@ -14,62 +14,10 @@ final class GestureStore {
     private let triggersKey = "trackpadmapper.triggers.v2"
     private let masterKey = "trackpadmapper.master.v1"
     private let edgePresetKey = "trackpadmapper.edgepreset.v2"
-    private let launchpadPresetKey = "trackpadmapper.launchpadpreset.v3"
 
     init() {
         load()
         ensureEdgePresetOnce()
-        ensureLaunchpadPresetOnce()
-    }
-
-    /// Collega MioLaunchpad: 4 o 5 dita in GIÙ lo aprono, 4 o 5 dita in SU lo chiudono.
-    /// Aggiunta UNA volta sola, solo se quei gesti sono ancora liberi.
-    private func ensureLaunchpadPresetOnce() {
-        guard UserDefaults.standard.object(forKey: launchpadPresetKey) == nil else { return }
-        UserDefaults.standard.set(true, forKey: launchpadPresetKey)
-        let app = "/Users/youssef/Desktop/MioLaunchpad.app"
-        // Preset opzionale: solo se l'app Launchpad è presente su questo Mac.
-        guard FileManager.default.fileExists(atPath: app) else { return }
-        let quit = "tell application \"MioLaunchpad\" to quit"
-        let defs: [(String, GestureActionType, String, String)] = [
-            ("swipe_down_4f", .openApp, app,
-             "4 dita ↓ → apri MioLaunchpad"),
-            ("swipe_up_4f", .appleScript, quit,
-             "4 dita ↑ → chiudi MioLaunchpad"),
-            ("swipe_down_5f", .openApp, app,
-             "5 dita ↓ → apri MioLaunchpad"),
-            ("swipe_up_5f", .appleScript, quit,
-             "5 dita ↑ → chiudi MioLaunchpad"),
-        ]
-        var added = 0
-        var repaired = 0
-        for (gid, ty, val, name) in defs {
-            if let i = triggers.firstIndex(where: { $0.gestureId == gid }) {
-                // Ripara il vecchio trigger rotto: killall col percorso non matcha
-                // mai il processo (si chiama "MioLaunchpad", non col path intero).
-                if gid.hasPrefix("swipe_up")
-                    && triggers[i].action.value.contains("killall")
-                    && triggers[i].action.value.contains("MioLaunchpad") {
-                    triggers[i].action = .init(type: ty, value: val)
-                    triggers[i].customName = name
-                    repaired += 1
-                }
-                continue
-            }
-            var t = GestureTrigger.make(gestureId: gid)
-            t.customName = name
-            t.action = .init(type: ty, value: val)
-            triggers.append(t)
-            added += 1
-        }
-        if added > 0 {
-            log.insert("\(Self.time()) ℹ️ MioLaunchpad collegato 🚀: 4 e 5 dita ↓ aprono, 4 e 5 dita ↑ chiudono.", at: 0)
-            save()
-        }
-        if repaired > 0 {
-            log.insert("\(Self.time()) ℹ️ Chiusura MioLaunchpad riparata 🔧 (killall → quit pulito).", at: 0)
-            save()
-        }
     }
 
     /// Bordo destro = brani, bordo sinistro = volume.

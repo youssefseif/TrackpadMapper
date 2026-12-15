@@ -1,4 +1,4 @@
-# TrackpadMapper v1.7 — rilevamento hardware globale (stile Glide)
+# TrackpadMapper v2.2.0 — rilevamento hardware globale (stile Glide)
 
 ## Build e installazione
 
