@@ -21,4 +21,4 @@ DerivedData/
 .freebuff/
 
 # User data (preferences not in repo)
-# (do not ignore Packaging/Info.plist)
+# (do not ignore Packaging/Info.plist)*.zip
