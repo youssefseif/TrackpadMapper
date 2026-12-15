@@ -1,0 +1,24 @@
+# Build
+.build/
+*.build/
+TrackpadMapper.app/
+LaunchpadClassic/.build/
+LaunchpadClassic/LaunchpadClassic.app/
+Glide-ref/
+
+# Xcode
+*.xcodeproj/
+*.xcworkspace/
+DerivedData/
+*.dSYM/
+
+# macOS
+.DS_Store
+*.swp
+
+# Freebuff / cloud attachments
+.cloud-attachments/
+.freebuff/
+
+# User data (preferences not in repo)
+# (do not ignore Packaging/Info.plist)
