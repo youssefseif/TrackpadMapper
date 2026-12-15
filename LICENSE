@@ -24,6 +24,15 @@ THE SOFTWARE.
 
 Third-party code
 
-The raw trackpad reader in Sources/CMultitouch/ is derived from Glide
-(https://github.com/Vatsal057/Glide, MIT License) by Vatsal Garg.
-Glide is copyright (c) Vatsal Garg. See Glide's license in its repository.
+- Sources/CMultitouch/ (bridge C verso MultitouchSupport) è derivato da
+  GlideMultitouchBridge.c di Glide (https://github.com/Vatsal057/Glide, MIT)
+  di Vatsal Garg.
+- Parte della logica del riconoscitore globale (MTGlobalRecognizer.swift:
+  convenzioni coordinate, edge slider in millimetri, ricostruzione device dopo
+  sleep/wake) è ispirata a Glide (MIT) di Vatsal Garg.
+- NativeGestureConflicts.swift segue l'approccio di SystemGestureManager di
+  Glide per la lettura/scrittura dei defaults trackpad.
+
+Glide è copyright (c) Vatsal Garg. Vedi la licenza di Glide nel suo repository.
+L'uso del framework privato MultitouchSupport.framework è a proprio rischio
+su future versioni di macOS.
